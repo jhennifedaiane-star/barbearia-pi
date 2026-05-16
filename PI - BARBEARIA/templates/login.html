@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Login | Barbearia PI{% endblock %}
+{% block content %}
+<div class="login-page row align-items-center justify-content-center">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="login-intro">
+            <span class="eyebrow">Sistema de Agendamento</span>
+            <h1>Controle sua barbearia de forma simples e organizada.</h1>
+            <p>Gerencie clientes, profissionais, serviços, agenda e relatórios em um só lugar.</p>
+        </div>
+    </div>
+
+    <div class="col-lg-5 col-md-8">
+        <div class="card login-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="login-icon">✂</div>
+                <h2 class="h3 mb-2">Acesso ao sistema</h2>
+                <p class="small-muted mb-0">Entre com o administrador para gerenciar a barbearia.</p>
+            </div>
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">E-mail</label>
+                    <input type="email" name="email" class="form-control" placeholder="admin@barbearia.local" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Senha</label>
+                    <input type="password" name="password" class="form-control" placeholder="Digite sua senha" required>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Entrar</button>
+            </form>
+            <div class="login-help mt-3">
+                Login padrão: <strong>admin@barbearia.local</strong> / <strong>Admin@123</strong>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

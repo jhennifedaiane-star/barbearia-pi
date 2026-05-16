@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Agendamentos | Barbearia{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1">Agendamentos</h1>
+        <div class="small-muted">Crie, edite e acompanhe os horários da barbearia.</div>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('appointments_new') }}">Novo agendamento</a>
+</div>
+
+<div class="card p-3 mb-3">
+    <form class="row g-2 align-items-end" method="get">
+        <div class="col-md-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" name="status">
+                <option value="">Todos</option>
+                {% for status in ['Agendado', 'Concluído', 'Cancelado'] %}
+                <option value="{{ status }}" {% if status_filter == status %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Data</label>
+            <input class="form-control" type="date" name="date" value="{{ date_filter }}">
+        </div>
+        <div class="col-md-6 d-flex gap-2">
+            <button class="btn btn-outline-primary" type="submit">Filtrar</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('appointments_list') }}">Limpar</a>
+        </div>
+    </form>
+</div>
+
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Data/Hora</th><th>Cliente</th><th>Profissional</th><th>Serviço</th><th>Status</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.start_at }}</td>
+                    <td>{{ appointment.client_name }}</td>
+                    <td>{{ appointment.professional_name }}</td>
+                    <td>{{ appointment.service_name }}</td>
+                    <td>{{ appointment.status }}</td>
+                    <td class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('appointments_edit', appointment_id=appointment.id) }}">Editar</a>
+                        <form method="post" action="{{ url_for('appointments_status', appointment_id=appointment.id) }}">
+                            <input type="hidden" name="status" value="Concluído">
+                            <button class="btn btn-sm btn-outline-success" type="submit">Concluir</button>
+                        </form>
+                        <form method="post" action="{{ url_for('appointments_status', appointment_id=appointment.id) }}">
+                            <input type="hidden" name="status" value="Cancelado">
+                            <button class="btn btn-sm btn-outline-warning" type="submit">Cancelar</button>
+                        </form>
+                        <form method="post" action="{{ url_for('appointments_delete', appointment_id=appointment.id) }}" onsubmit="return confirm('Excluir este agendamento?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-muted">Nenhum agendamento encontrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

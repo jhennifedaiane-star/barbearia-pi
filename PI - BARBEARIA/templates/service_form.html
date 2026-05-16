@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Editar serviço' if service else 'Novo serviço' }} | Barbearia{% endblock %}
+{% block content %}
+<div class="card p-4">
+    <h1 class="h4 mb-3">{{ 'Editar serviço' if service else 'Novo serviço' }}</h1>
+    <form method="post" class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Nome</label>
+            <input class="form-control" name="name" value="{{ service.name if service else '' }}" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Duração (min)</label>
+            <input class="form-control" type="number" min="1" name="duration_minutes" value="{{ service.duration_minutes if service else '' }}" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Preço</label>
+            <input class="form-control" type="number" step="0.01" min="0" name="price" value="{{ service.price if service else '0' }}">
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Salvar</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('services_list') }}">Voltar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Editar profissional' if professional else 'Novo profissional' }} | Barbearia{% endblock %}
+{% block content %}
+<div class="card p-4">
+    <h1 class="h4 mb-3">{{ 'Editar profissional' if professional else 'Novo profissional' }}</h1>
+    <form method="post" class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Nome</label>
+            <input class="form-control" name="name" value="{{ professional.name if professional else '' }}" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Telefone</label>
+            <input class="form-control" name="phone" value="{{ professional.phone if professional and professional.phone else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Especialidade</label>
+            <input class="form-control" name="specialty" value="{{ professional.specialty if professional else '' }}" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Status</label>
+            <select class="form-select" name="status">
+                {% set current_status = professional.status if professional else 'Ativo' %}
+                <option {% if current_status == 'Ativo' %}selected{% endif %}>Ativo</option>
+                <option {% if current_status == 'Inativo' %}selected{% endif %}>Inativo</option>
+            </select>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Salvar</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('professionals_list') }}">Voltar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

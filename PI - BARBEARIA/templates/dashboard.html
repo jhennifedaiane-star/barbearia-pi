@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Painel | Barbearia PI{% endblock %}
+{% block content %}
+<section class="page-hero mb-4">
+    <div>
+        <span class="eyebrow">Visão geral</span>
+        <h1>Painel da barbearia</h1>
+        <p>Acompanhe os cadastros, serviços e próximos horários agendados.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('appointments_new') }}">Novo agendamento</a>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="stat-label">Clientes</div><div class="stat-value">{{ stats.clients }}</div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="stat-label">Profissionais</div><div class="stat-value">{{ stats.professionals }}</div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="stat-label">Serviços</div><div class="stat-value">{{ stats.services }}</div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="stat-label">Agendamentos</div><div class="stat-value">{{ stats.appointments }}</div></div></div>
+</div>
+
+<div class="card p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="h5 mb-1">Próximos agendamentos</h2>
+            <div class="small-muted">Atendimentos mais próximos cadastrados no sistema.</div>
+        </div>
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('appointments_list') }}">Ver todos</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle app-table">
+            <thead>
+                <tr>
+                    <th>Data/Hora</th>
+                    <th>Cliente</th>
+                    <th>Profissional</th>
+                    <th>Serviço</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in upcoming %}
+                <tr>
+                    <td>{{ item.start_at }}</td>
+                    <td>{{ item.client_name }}</td>
+                    <td>{{ item.professional_name }}</td>
+                    <td>{{ item.service_name }}</td>
+                    <td><span class="status-badge status-{{ item.status|lower|replace('í', 'i')|replace('ú', 'u') }}">{{ item.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-muted">Nenhum agendamento cadastrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

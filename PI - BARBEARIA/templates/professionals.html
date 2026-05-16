@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Profissionais | Barbearia{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1">Profissionais</h1>
+        <div class="small-muted">Barbeiros e suas especialidades.</div>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('professionals_new') }}">Novo profissional</a>
+</div>
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Nome</th><th>Telefone</th><th>Especialidade</th><th>Status</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                {% for professional in professionals %}
+                <tr>
+                    <td>{{ professional.name }}</td>
+                    <td>{{ professional.phone or '-' }}</td>
+                    <td>{{ professional.specialty }}</td>
+                    <td>{{ professional.status }}</td>
+                    <td class="d-flex gap-2">
+                        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('professionals_edit', professional_id=professional.id) }}">Editar</a>
+                        <form method="post" action="{{ url_for('professionals_delete', professional_id=professional.id) }}" onsubmit="return confirm('Excluir este profissional?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-muted">Nenhum profissional cadastrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
